@@ -1,6 +1,6 @@
 -- The order book heatmap's history: what rested in the book at each price,
 -- a column every few seconds, in blocks. `res` is a column's width in ms (3000
--- or 60000); `data` the columns as centra_codec::heat packs them, deflated;
+-- or 60000); `data` the columns as tradoor_codec::heat packs them, deflated;
 -- see bins/server/src/heatmap.rs.
 CREATE TABLE heatmap_block (
     market TEXT NOT NULL,

@@ -1,6 +1,6 @@
 -- The order system's use, counted for the status page: the trading accounts
 -- connected (each by a hash of its exchange account, never the address or key)
--- and every fill of an order centra placed.
+-- and every fill of an order tradoor placed.
 CREATE TABLE trade_account (
     venue      TEXT NOT NULL,
     network    TEXT NOT NULL,
