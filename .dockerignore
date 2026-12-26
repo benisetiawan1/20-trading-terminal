@@ -1,0 +1,13 @@
+target
+data
+.git
+.env
+.env.*
+!.env.example
+web/node_modules
+web/dist
+web/src/wasm/pkg
+web/src/wasm/trade
+web/src/wasm/lighter
+*.log
+docs/screenshots

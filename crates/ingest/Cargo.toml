@@ -1,0 +1,21 @@
+[package]
+name = "centra-ingest"
+description = "Fetch closed candles from exchange archives and REST, roll them up, keep them on disk."
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+centra-core.workspace = true
+centra-codec = { workspace = true, features = ["gzip", "manifest"] }
+centra-venues.workspace = true
+centra-limits.workspace = true
+centra-store = { path = "../store" }
+reqwest = { version = "0.13.5", features = ["gzip"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+thiserror = "2.0.20"
+tokio = { version = "1.53.1", features = ["rt", "sync", "time"] }
+tracing = "0.1.44"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }

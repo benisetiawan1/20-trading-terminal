@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#070907"/>
+  <text x="256" y="278" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="800" font-size="200" letter-spacing="6" fill="#aafd35">20C</text>
+  <rect x="330" y="310" width="64" height="22" rx="4" fill="#aafd35" opacity="0.9"/>
+  <text x="150" y="326" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="700" font-size="64" fill="#aafd35">&#8250;</text>
+</svg>

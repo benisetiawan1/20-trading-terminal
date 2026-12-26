@@ -1,0 +1,68 @@
+# bot, one account — yours. PostgreSQL, centra-server (serving the web app too)
+# and centra-recorder, all built from this checkout:
+#
+#   cp .env.example .env        # set POSTGRES_PASSWORD and CENTRA_LOCAL_PASSWORD
+#   docker compose -f compose.local.yml up -d --build
+#
+# then open http://127.0.0.1:8080 and enter the password once per browser. The
+# first build takes a while (Rust, WebAssembly and the web app); later ones reuse
+# their layers. Data stays in the two volumes below across rebuilds.
+name: centra-local
+
+x-app: &app
+  build:
+    context: .
+    args:
+      # centra's partner codes: the same in every build.
+      VITE_BITGET_API_CODE: b59zu
+      VITE_GATE_CHANNEL_ID: tradoortradoor
+  image: centra-local:latest
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+  environment:
+    DATABASE_URL: postgres://${POSTGRES_USER:-centra}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-centra}
+    MALLOC_ARENA_MAX: "2"
+    CENTRA_LOCAL_MODE: "true"
+    # Inside a container every browser reaches the server through Docker's
+    # network, so none counts as "this machine": the password is how each one
+    # signs in. 12 characters or more.
+    CENTRA_LOCAL_PASSWORD: ${CENTRA_LOCAL_PASSWORD:?set CENTRA_LOCAL_PASSWORD in .env (12 characters or more)}
+    # Optional, for alerts sent to your own bots; sign-in never needs them.
+    CENTRA_FOOTPRINT_HISTORY: ${CENTRA_FOOTPRINT_HISTORY:-}
+    CENTRA_CATALOG_URL: http://server:8080/api/catalog
+  volumes:
+    - data:/data
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-centra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-centra}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    <<: *app
+    command: ["centra-server"]
+    # This machine only by default. CENTRA_LISTEN=0.0.0.0 opens it to your
+    # network; on the internet, put HTTPS in front (see README, Local mode).
+    ports:
+      - "${CENTRA_LISTEN:-127.0.0.1}:${CENTRA_PORT:-8080}:8080"
+
+  recorder:
+    <<: *app
+    command: ["centra-recorder"]
+
+volumes:
+  pgdata:
+  data:

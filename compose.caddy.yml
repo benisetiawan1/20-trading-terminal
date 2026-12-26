@@ -1,0 +1,22 @@
+# Override for this server: data lives under /DATAS, server joins the `webapps`
+# network so the shared Caddy can reach it, and the site URL is baked in.
+services:
+  server:
+    container_name: centra-server
+    networks: [default, webapps]
+    environment:
+      CENTRA_ADMIN_KEY: ${CENTRA_ADMIN_KEY:?set CENTRA_ADMIN_KEY in .env}
+    build:
+      args:
+        SITE_URL: https://terminal.20centra.com
+    volumes:
+      - /DATAS/AppData/WebBase/centra-data/data:/data
+  recorder:
+    volumes:
+      - /DATAS/AppData/WebBase/centra-data/data:/data
+  postgres:
+    volumes:
+      - /DATAS/AppData/WebBase/centra-data/pgdata:/var/lib/postgresql
+networks:
+  webapps:
+    external: true

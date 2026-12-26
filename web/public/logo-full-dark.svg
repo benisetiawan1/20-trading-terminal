@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 360">
+  <rect x="0" y="60" width="240" height="240" rx="48" fill="#070907"/>
+  <text x="120" y="228" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="800" font-size="104" letter-spacing="2" fill="#aafd35">20C</text>
+  <rect x="160" y="244" width="36" height="12" rx="2" fill="#aafd35"/>
+  <text x="272" y="196" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="800" font-size="112" letter-spacing="10" fill="#eef7dc">20C</text>
+  <text x="276" y="258" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="600" font-size="52" letter-spacing="26" fill="#a9c47f">TERMINAL</text>
+</svg>
